@@ -2,7 +2,7 @@
 
 **Short links. Bigger possibilities.**
 
-**Live demo:** https://tiny-url-shortener-ba.vercel.app/
+**Live demo:** https://us-ba.vercel.app/
 
 TinyLink turns long URLs into short links and tracks their clicks.
 
