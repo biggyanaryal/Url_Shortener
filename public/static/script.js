@@ -25,7 +25,7 @@ function render() {
     const li = el("li", {className: "off"},
       el("div", {}, el("a", {href: l.short, target: "_blank", rel: "noopener", textContent: "/" + l.code}), el("p", {textContent: l.url, title: l.url})),
       el("span", {textContent: `${l.clicks} clicks`}), c,
-      el("a", {href: `/qr/${l.code}.svg`, target: "_blank", textContent: "QR"}),
+      el("button", {textContent: "QR", onclick: () => showQR(l)}),
       el("button", {textContent: "Delete", onclick: () => remove(l.code)}));
     watch.observe(li);
     return li;
@@ -38,6 +38,14 @@ async function load() {
   try { links = await api("/api/links"); render(); }
   catch (e) { $("list").replaceChildren(el("li", {textContent: e.message})); }
 }
+function showQR(link) {
+  $("qrimg").src = `/qr/${link.code}.svg`;
+  $("qrtext").textContent = link.short.replace(/^https?:\/\//, "");
+  Object.assign($("qrsave"), {href: $("qrimg").src, download: `tinylink-${link.code}.svg`});
+  $("qrbox").showModal();
+}
+$("qr").onclick = () => showQR(current);
+$("qrbox").onclick = e => { if (e.target === $("qrbox")) $("qrbox").close(); };
 function remove(code) {
   const box = $("confirm");
   box.returnValue = "";
@@ -54,7 +62,7 @@ $("form").onsubmit = async e => {
   try {
     current = await api("/api/links", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({url: $("url").value})});
     Object.assign($("short"), {href: current.short, textContent: current.short.replace(/^https?:\/\//, "")});
-    $("qr").href = `/qr/${current.code}.svg`; $("result").hidden = false;
+    $("result").hidden = false;
     await load();
   } catch (err) { $("msg").textContent = err.message; }
   $("go").disabled = false;

@@ -49,7 +49,7 @@ def create():
     if alias and (not re.fullmatch(r"[A-Za-z0-9_-]{3,32}", alias) or alias.lower() in RESERVED):
         return error("Alias needs 3–32 letters, numbers, - or _ and can't be a reserved word.")
     for _ in range(8):
-        code = alias or "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(7))
+        code = alias or "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(4))
         try:
             db.run("INSERT INTO links(code,url) VALUES(?,?)", (code, url))
             return jsonify(shape(find(code))), 201

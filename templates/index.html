@@ -2,10 +2,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/style.css"></head><body>
 <nav><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 15 5M9 19 19 9"/></svg>TinyLink</a><a class="pill" href="#links">Your links</a></nav>
 <header id="top"><div class="stage">
-<h1 aria-label="Short links. Bigger possibilities."><span aria-hidden="true">Short links.</span><span aria-hidden="true">Bigger possibilities.</span></h1>
+<h1>Welcome.</h1><p class="lead">Paste the URL to be shortened.</p>
 <form id="form" novalidate><input id="url" type="url" aria-label="Long URL" placeholder="Paste your long link"><button type="button" id="paste">Paste</button><button id="go">Shorten</button></form>
 <p id="msg" role="alert"></p>
-<div id="result" hidden aria-live="polite"><a id="short" target="_blank" rel="noopener"></a><button id="copy">Copy</button><a id="qr" target="_blank">QR code</a></div>
+<div id="result" hidden aria-live="polite"><a id="short" target="_blank" rel="noopener"></a><button id="copy">Copy</button><button id="qr" type="button">QR code</button></div>
 </div></header>
 <main id="links"><div class="wrap">
 <div class="stats"><h2>Your links</h2><p><b id="count">0</b>links</p><p><b id="clicks">0</b>clicks</p></div>
@@ -13,4 +13,5 @@
 <ul id="list"><li class="skeleton"></li><li class="skeleton"></li></ul>
 <footer>© 2026 TinyLink <a href="https://github.com/biggyanaryal/Url_Shortener">GitHub</a></footer></div></main>
 <dialog id="confirm"><form method="dialog"><p>Delete this link? It will stop working.</p><button value="no">Keep</button><button value="yes">Delete</button></form></dialog>
+<dialog id="qrbox" aria-label="QR code"><form method="dialog"><img id="qrimg" alt="QR code for your short link" width="240" height="240"><p id="qrtext"></p><a id="qrsave" class="pill">Download</a><button>Close</button></form></dialog>
 <script src="/static/script.js"></script></body></html>
