@@ -1,20 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TinyLink — short links, bigger possibilities</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css"></head><body>
-<nav><a class="logo" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4M10 20 20 10"/></svg>tinylink</a>
-<a href="#features">Features</a><a href="#how">How it works</a><a href="#analytics">Analytics</a><button id="theme" class="quiet">Theme</button></nav>
-<main>
-<header><h1>Short links.<br>Bigger possibilities.</h1><p>Create clean, memorable short links in seconds. Track clicks, understand your audience, and keep everything organized.</p>
-<form id="form" novalidate><div class="bar"><input id="url" type="url" aria-label="Long URL" placeholder="Paste a long URL"><button type="button" id="paste" class="quiet">Paste</button><button id="go">Shorten link</button></div>
-<details><summary>Custom alias</summary><label>Your ending <input id="alias" maxlength="32" placeholder="summer-launch"></label></details>
-<p id="msg" role="alert"></p></form>
-<section id="result" hidden aria-live="polite"><a id="short" target="_blank" rel="noopener"></a><p id="original" class="cut"></p><button id="copy">Copy link</button> <a id="qr" target="_blank">QR code</a> <button id="again" class="quiet">Create another</button></section></header>
-<section id="analytics"><h2>Your links</h2><p id="totals"></p><ol id="chart"></ol>
-<div class="tools"><input id="search" type="search" placeholder="Search links" aria-label="Search links"><select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="top">Most clicked</option></select><button id="refresh" class="quiet">Refresh</button></div>
-<ul id="list" aria-busy="true"><li class="skeleton"></li><li class="skeleton"></li></ul></section>
-<section id="features"><h2>Small link, full control</h2><dl><dt>Instant shortening</dt><dd>A random seven-character link in one step.</dd><dt>Custom aliases</dt><dd>Choose an ending people can remember.</dd><dt>Click analytics</dt><dd>See totals and your most visited links.</dd><dt>QR codes</dt><dd>Take any link from screen to print.</dd><dt>Link management</dt><dd>Search, sort, copy and delete.</dd><dt>Safe redirection</dt><dd>Only web addresses (HTTP and HTTPS) are accepted.</dd></dl></section>
-<section id="how"><h2>How it works</h2><ol><li>Paste your long URL.</li><li>Generate your short link.</li><li>Share and track it.</li></ol></section>
-</main>
-<footer><b>tinylink</b><a href="#features">Features</a><a href="#analytics">Analytics</a><a href="https://github.com/your-username/url-shortener">GitHub</a><span>© 2026 TinyLink</span></footer>
-<dialog id="confirm"><form method="dialog"><p>Delete this link? It will stop working.</p><button value="no" class="quiet">Keep link</button> <button value="yes">Delete link</button></form></dialog>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TinyLink</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/style.css"></head><body>
+<nav><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 15 5M9 19 19 9"/></svg>TinyLink</a><a class="pill" href="#links">Your links</a></nav>
+<header id="top"><div class="stage">
+<h1 aria-label="Short links. Bigger possibilities."><span aria-hidden="true">Short links.</span><span aria-hidden="true">Bigger possibilities.</span></h1>
+<form id="form" novalidate><input id="url" type="url" aria-label="Long URL" placeholder="Paste your long link"><button type="button" id="paste">Paste</button><button id="go">Shorten</button></form>
+<p id="msg" role="alert"></p>
+<div id="result" hidden aria-live="polite"><a id="short" target="_blank" rel="noopener"></a><button id="copy">Copy</button><a id="qr" target="_blank">QR code</a></div>
+</div></header>
+<main id="links"><div class="wrap">
+<div class="stats"><h2>Your links</h2><p><b id="count">0</b>links</p><p><b id="clicks">0</b>clicks</p></div>
+<div class="tools"><input id="search" type="search" placeholder="Search" aria-label="Search links"><select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="top">Most clicked</option></select></div>
+<ul id="list"><li class="skeleton"></li><li class="skeleton"></li></ul>
+<footer>© 2026 TinyLink <a href="https://github.com/biggyanaryal/Url_Shortener">GitHub</a></footer></div></main>
+<dialog id="confirm"><form method="dialog"><p>Delete this link? It will stop working.</p><button value="no">Keep</button><button value="yes">Delete</button></form></dialog>
 <script src="/static/script.js"></script></body></html>
