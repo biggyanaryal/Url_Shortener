@@ -4,7 +4,7 @@ import segno
 from flask import Flask, request, jsonify, redirect, render_template, abort, Response
 import database as db
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 db.init()
 RESERVED = {"api", "static", "qr"}
