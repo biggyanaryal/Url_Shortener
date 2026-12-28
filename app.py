@@ -1,13 +1,29 @@
 import os, re, io, secrets, sqlite3, string
 from urllib.parse import urlsplit
 import segno
-from flask import Flask, request, jsonify, redirect, render_template, abort, Response
+from flask import Flask, g, request, jsonify, redirect, render_template, abort, Response
 import database as db
 
 app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 db.init()
 RESERVED = {"api", "static", "qr"}
+
+@app.before_request
+def identify():
+    # Each browser gets a random private ID; it only sees its own links.
+    cookie = request.cookies.get("owner", "")
+    g.new = not re.fullmatch(r"[A-Za-z0-9_-]{43}", cookie)
+    g.owner = secrets.token_urlsafe(32) if g.new else cookie
+
+@app.after_request
+def remember(res):
+    if request.path == "/" or request.path.startswith("/api/"):
+        res.headers["Cache-Control"] = "private, no-store"
+        if g.new:
+            res.set_cookie("owner", g.owner, max_age=31536000, httponly=True,
+                           samesite="Lax", secure=bool(os.getenv("VERCEL")))
+    return res
 
 def valid_url(u):
     if len(u) > 2048 or any(c.isspace() or ord(c) < 32 or c == "\\" for c in u):
@@ -20,6 +36,7 @@ def valid_url(u):
         return False
 
 def shape(row):
+    row.pop("owner", None)
     return {**row, "short": request.host_url + row["code"]}
 
 def find(code):
@@ -35,7 +52,7 @@ def home():
 
 @app.get("/api/links")
 def links():
-    rows, _ = db.run("SELECT * FROM links ORDER BY created DESC, rowid DESC")
+    rows, _ = db.run("SELECT * FROM links WHERE owner=? ORDER BY created DESC, rowid DESC", (g.owner,))
     return jsonify([shape(r) for r in rows])
 
 @app.post("/api/links")
@@ -51,7 +68,7 @@ def create():
     for _ in range(8):
         code = alias or "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(4))
         try:
-            db.run("INSERT INTO links(code,url) VALUES(?,?)", (code, url))
+            db.run("INSERT INTO links(code,url,owner) VALUES(?,?,?)", (code, url, g.owner))
             return jsonify(shape(find(code))), 201
         except sqlite3.IntegrityError:
             if alias:
@@ -60,7 +77,7 @@ def create():
 
 @app.delete("/api/links/<code>")
 def delete(code):
-    _, n = db.run("DELETE FROM links WHERE code=?", (code,))
+    _, n = db.run("DELETE FROM links WHERE code=? AND owner=?", (code, g.owner))
     return ("", 204) if n else error("Link not found.", 404)
 
 @app.get("/qr/<code>.svg")

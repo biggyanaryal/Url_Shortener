@@ -46,3 +46,7 @@ def init():
       clicks INTEGER NOT NULL DEFAULT 0,
       created TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')))""")
     run("CREATE INDEX IF NOT EXISTS links_created ON links(created)")
+    # Add the owner column to databases created before links were private
+    columns, _ = run("SELECT name FROM pragma_table_info('links')")
+    if "owner" not in [c["name"] for c in columns]:
+        run("ALTER TABLE links ADD COLUMN owner TEXT")
